@@ -1,5 +1,5 @@
 import math, hashlib
-from primes import generate_primes
+from primes import generate_prime
 
 E = 65537
 
@@ -7,8 +7,8 @@ def keygen(bits: int = 1024) -> tuple[tuple[int,int], tuple[int,int]]:
     e = E
     
     while True:
-        p = generate_primes(bits//2)
-        q = generate_primes(bits//2)
+        p = generate_prime(bits//2)
+        q = generate_prime(bits//2)
         phi = (p-1) * (q-1)
         if p != q and math.gcd(e, phi) == 1:
             break
