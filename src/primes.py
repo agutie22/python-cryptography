@@ -1,13 +1,10 @@
 from sympy import isprime
 import secrets
 
-def generate_primes(bits: int):
+def generate_primes(bits: int) -> int:
 
-    prime = secrets.randbits(bits) | (1 << bits-1) | 1
-    
-    while not isprime(prime):
-        prime = secrets.randbits(bits)
-        prime = prime | (1 << bits -1) | 1
-    
-    return prime
+    while True:
+        prime = secrets.randbits(bits) | (0b11 << bits-2) | 1
+        if isprime(prime):
+            return prime
     
