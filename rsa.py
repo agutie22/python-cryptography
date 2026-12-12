@@ -1,11 +1,19 @@
 import math, hashlib
+
 from primes import generate_prime
 
 E = 65537
+MIN_SECURE_BITS = 2048
+MIN_TEST_BITS = 16
 
-def keygen(bits: int = 1024) -> tuple[tuple[int,int], tuple[int,int]]:
+def keygen(bits: int = 2048, *, insecure: bool = False) -> tuple[tuple[int,int], tuple[int,int]]:
     e = E
-    
+    min_bits = MIN_TEST_BITS if insecure else MIN_SECURE_BITS
+
+    if bits < min_bits or bits % 2:
+        usage = "" if insecure else "; pass insecure = True for testing with smaller keys"
+        raise ValueError(f"bits must be an even number >= {min_bits}{usage}")
+
     while True:
         p = generate_prime(bits//2)
         q = generate_prime(bits//2)
