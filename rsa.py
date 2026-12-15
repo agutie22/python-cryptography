@@ -44,3 +44,24 @@ def decrypt(ciphertext: int, priv: tuple[int, int]) -> int:
         raise ValueError("ciphertext is outside the modulus")
     
     return pow(ciphertext, d, n)
+
+def sha256_int(msg: bytes) -> int:
+    return int.from_bytes(hashlib.sha256(msg).digest(), "big")
+
+def sign(msg: bytes, priv: tuple[int, int]) -> int:
+    n,d = priv
+
+    h = sha256_int(msg)
+    if h >= n:
+        raise ValueError("key too small to sign a SHA256 hash")
+    return pow(h, d, n)
+
+def verify(msg: bytes, signature: int, pub: tuple[int, int]) -> bool:
+    n,e = pub
+    
+    if not 0 <= signature < n:
+        return False
+
+    h = sha256_int(msg)
+
+    return pow(signature, e, n) == h
